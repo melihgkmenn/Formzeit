@@ -28,7 +28,7 @@
     },
     "%@ kadran" : {
 
-    },
+},
     "%@ kadranı seç" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27331,143 +27331,6 @@
         }
       }
     },
-    "Mac’te sürekli renk: Sistem Ayarları › Masaüstü ve Dock › Araç Takımları › Soluklaştırma: Asla." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لإظهار الألوان دائمًا على Mac: إعدادات النظام › سطح المكتب وشريط الأيقونات › الأدوات › التلاشي: أبدًا."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vis altid farver på Mac: Systemindstillinger › Skrivebord & Dock › Widgets › Udtoning: Aldrig."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Farben auf dem Mac immer anzeigen: Systemeinstellungen › Schreibtisch & Dock › Widgets › Verblassen: Nie."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Always show colors on Mac: System Settings › Desktop & Dock › Widgets › Fade: Never."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colores permanentes en Mac: Ajustes del Sistema › Escritorio y Dock › Widgets › Atenuar: Nunca."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pidä värit Macissa: Järjestelmäasetukset › Työpöytä ja Dock › Widgetit › Häivytä: Ei koskaan."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couleurs permanentes sur Mac : Réglages Système › Bureau et Dock › Widgets › Atténuation : Jamais."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selalu tampilkan warna di Mac: Pengaturan Sistem › Desktop & Dock › Widget › Pudar: Jangan Pernah."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colori permanenti sul Mac: Impostazioni di Sistema › Scrivania e Dock › Widget › Attenuazione: Mai."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Macで常にカラー表示：システム設定 › デスクトップとDock › ウィジェット › フェード：しない。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac에서 항상 색상 표시: 시스템 설정 › 데스크탑 및 Dock › 위젯 › 흐리게: 안 함."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vis alltid farger på Mac: Systeminnstillinger › Skrivebord og Dock › Widgeter › Ton ned: Aldri."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altijd kleuren op Mac: Systeeminstellingen › Bureaublad en Dock › Widgets › Vervagen: Nooit."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zawsze kolory na Macu: Ustawienia systemowe › Biurko i Dock › Widżety › Wygaszanie: Nigdy."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sempre mostrar cores no Mac: Ajustes do Sistema › Mesa e Dock › Widgets › Esmaecer: Nunca."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Culori permanente pe Mac: Configurări sistem › Desktop și Dock › Widgeturi › Estompare: Niciodată."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цвета на Mac всегда: Системные настройки › Рабочий стол и Dock › Виджеты › Приглушение: Никогда."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visa alltid färger på Mac: Systeminställningar › Skrivbord och Dock › Widgetar › Tona ned: Aldrig."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แสดงสีบน Mac เสมอ: การตั้งค่าระบบ › เดสก์ท็อปและ Dock › วิดเจ็ต › จางลง: ไม่เลย"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac’te sürekli renk: Sistem Ayarları › Masaüstü ve Dock › Araç Takımları › Soluklaştırma: Asla."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Luôn hiện màu trên Mac: Cài đặt hệ thống › Màn hình nền & Dock › Tiện ích › Làm mờ: Không bao giờ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac始终显示颜色：系统设置 › 桌面与程序坞 › 小组件 › 淡化：永不。"
-          }
-        }
-      }
-    },
     "Madalyon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49110,6 +48973,280 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "简体中文"
+          }
+        }
+      }
+    },
+    "Masaüstü pasifken macOS widget’ları tek renk gösterir. Renkli görmek için Sistem Ayarları › Masaüstü ve Dock › Widget stili › Tam renk’i seç." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندما يكون سطح المكتب غير نشط، يعرض macOS الأدوات بلون واحد. لعرضها بالألوان، اختر إعدادات النظام › سطح المكتب وشريط Dock › نمط الأدوات › ملون بالكامل."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når skrivebordet er inaktivt, viser macOS widgets i én farve. Vælg Systemindstillinger › Skrivebord og Dock › Widgetstil › Fuld farve for at se dem i farver."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn der Schreibtisch inaktiv ist, zeigt macOS Widgets einfarbig an. Für Farbe wähle Systemeinstellungen › Schreibtisch & Dock › Widget-Stil › Vollfarbe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the desktop is inactive, macOS shows widgets in one color. To see them in color, choose System Settings › Desktop & Dock › Widget style › Full-color."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando el escritorio está inactivo, macOS muestra los widgets en un solo color. Para verlos en color, elige Ajustes del Sistema › Escritorio y Dock › Estilo de los widgets › A todo color."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun työpöytä ei ole aktiivinen, macOS näyttää widgetit yksivärisinä. Jos haluat värit, valitse Järjestelmäasetukset › Työpöytä ja Dock › Widgetien tyyli › Täysväri."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque le bureau est inactif, macOS affiche les widgets en une seule couleur. Pour les voir en couleur, choisis Réglages Système › Bureau et Dock › Style des widgets › Couleur."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat desktop tidak aktif, macOS menampilkan widget dalam satu warna. Untuk melihatnya berwarna, pilih Pengaturan Sistem › Desktop & Dock › Gaya widget › Warna penuh."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando la scrivania non è attiva, macOS mostra i widget in un solo colore. Per vederli a colori, scegli Impostazioni di Sistema › Scrivania e Dock › Stile widget › A colori."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デスクトップが非アクティブのとき、macOSはウィジェットを単色で表示します。カラーで表示するには、システム設定 › デスクトップとDock › ウィジェットのスタイル › フルカラーを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데스크탑이 비활성 상태이면 macOS는 위젯을 단색으로 표시합니다. 컬러로 보려면 시스템 설정 › 데스크탑 및 Dock › 위젯 스타일 › 풀 컬러를 선택하세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når skrivebordet er inaktivt, viser macOS widgeter i én farge. Velg Systeminnstillinger › Skrivebord og Dock › Widgetstil › Full farge for å se dem i farger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als het bureaublad niet actief is, toont macOS widgets in één kleur. Kies voor kleur Systeeminstellingen › Bureaublad en Dock › Widgetstijl › Kleur."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy biurko jest nieaktywne, macOS pokazuje widżety w jednym kolorze. Aby widzieć je w kolorze, wybierz Ustawienia systemowe › Biurko i Dock › Styl widżetów › Pełny kolor."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando a mesa está inativa, o macOS mostra os widgets numa só cor. Para os ver a cores, escolha Ajustes do Sistema › Mesa e Dock › Estilo dos widgets › Cores."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Când biroul este inactiv, macOS afișează widgeturile într-o singură culoare. Pentru culori, alege Configurări sistem › Birou și Dock › Stil widgeturi › Color complet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда рабочий стол неактивен, macOS показывает виджеты одним цветом. Чтобы видеть их в цвете, выберите Системные настройки › Рабочий стол и Dock › Стиль виджетов › Полноцветный."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När skrivbordet är inaktivt visar macOS widgetar i en färg. Välj Systeminställningar › Skrivbord och Dock › Widgetstil › Fullfärg för att se dem i färg."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อเดสก์ท็อปไม่ได้ใช้งาน macOS จะแสดงวิดเจ็ตเป็นสีเดียว หากต้องการเห็นเป็นสี ให้เลือก การตั้งค่าระบบ › เดสก์ท็อปและ Dock › รูปแบบวิดเจ็ต › สีเต็ม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masaüstü pasifken macOS widget’ları tek renk gösterir. Renkli görmek için Sistem Ayarları › Masaüstü ve Dock › Widget stili › Tam renk’i seç."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi màn hình nền không hoạt động, macOS hiển thị tiện ích bằng một màu. Để xem có màu, hãy chọn Cài đặt hệ thống › Màn hình nền & Dock › Kiểu tiện ích › Đủ màu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "桌面处于非活跃状态时，macOS 会以单色显示小组件。要以彩色显示，请选择“系统设置 › 桌面与程序坞 › 小组件样式 › 全彩”。"
+          }
+        }
+      }
+    },
+    "Masaüstü ve Dock ayarlarını aç" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح إعدادات سطح المكتب وشريط Dock"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn indstillinger for Skrivebord og Dock"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen für Schreibtisch & Dock öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Desktop & Dock Settings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes de Escritorio y Dock"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa Työpöytä ja Dock -asetukset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages Bureau et Dock"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka pengaturan Desktop & Dock"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri impostazioni Scrivania e Dock"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デスクトップとDockの設定を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데스크탑 및 Dock 설정 열기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne innstillinger for Skrivebord og Dock"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen voor Bureaublad en Dock openen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz ustawienia Biurka i Docka"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes de Mesa e Dock"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide configurările Birou și Dock"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки «Рабочий стол и Dock»"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna inställningar för Skrivbord och Dock"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดการตั้งค่าเดสก์ท็อปและ Dock"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masaüstü ve Dock ayarlarını aç"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở cài đặt Màn hình nền & Dock"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“桌面与程序坞”设置"
           }
         }
       }
