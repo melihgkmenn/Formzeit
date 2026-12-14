@@ -72,7 +72,13 @@ struct ClockWidgetSettings: Codable, Hashable, Sendable {
     dual = configuration.dual
   }
 
+  #if os(macOS)
+  // Mac app groups prefixed with the team ID need no provisioning profile; "group." IDs do,
+  // and the Mac's wildcard development profile can't carry them.
+  private static let group = "3RQG7N49WW.app.bitrig.new.8a945682-55a5-4dce-bb90-fc7140a8fd5f"
+  #else
   private static let group = "group.app.bitrig.new.8a945682-55a5-4dce-bb90-fc7140a8fd5f"
+  #endif
   private static let key = "clockSnapshot.v1"
   private static var saved: Self? {
     guard let data = UserDefaults(suiteName: group)?.data(forKey: key) else { return nil }
