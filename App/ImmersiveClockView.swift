@@ -26,7 +26,7 @@ struct ImmersiveClockView: View {
       clocks.overlay { controls }
       #endif
     }
-    .background(night ? Color.black : settings.design(for: .primary).color)
+    .background(settings.backgroundRGB.map(Color.init(hex:)) ?? (night ? Color.black : settings.design(for: .primary).color))
     .contentShape(Rectangle())
     .onTapGesture { controlsVisible.toggle() }
     .accessibilityAction(named: controlsVisible ? Text("Kontrolleri gizle") : Text("Kontrolleri göster")) { controlsVisible.toggle() }
@@ -80,7 +80,7 @@ struct ImmersiveClockView: View {
     }
     .labelStyle(.iconOnly)
     .buttonStyle(.bordered)
-    .tint(night ? settings.lume.color : settings.design(for: .primary).ink)
+    .tint(settings.backgroundRGB.map(Color.contrastingText(on:)) ?? (night ? settings.lume.color : settings.design(for: .primary).ink))
     .padding(20)
     .opacity(controlsVisible ? 1 : 0)
     .allowsHitTesting(controlsVisible)

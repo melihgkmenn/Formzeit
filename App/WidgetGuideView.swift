@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct WidgetGuideView: View {
+  let settings: ClockWidgetSettings
+  @Binding var backgroundRGB: UInt32?
   @Environment(\.colorScheme) private var colorScheme
   var body: some View {
     ScrollView {
@@ -8,7 +10,6 @@ struct WidgetGuideView: View {
         VStack(alignment: .leading, spacing: 12) {
           Text("Formzeit • Saat").font(.title2.bold())
           TimelineView(.everyMinute) { context in
-            let settings = ClockWidgetSettings(ClockWidgetConfiguration())
             HStack(spacing: 12) {
               preview(settings.primary, night: settings.night, city: settings.city, lume: settings.lume, date: context.date)
               if settings.dual {
@@ -17,8 +18,9 @@ struct WidgetGuideView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(16)
-            .background(settings.night ? Color(hex: 0x090F0D) : settings.primary.color.opacity(0.22), in: RoundedRectangle(cornerRadius: 28))
+            .background(settings.background, in: RoundedRectangle(cornerRadius: 28))
           }
+          BackgroundPalette(rgb: $backgroundRGB, automatic: settings.night ? Color(hex: 0x090F0D) : settings.primary.color.mix(with: .white, by: 0.78))
           Text("Widget varsayılan olarak aktif kadranı gösterir. Ayrı ayarlar için widget’ı düzenleyip “Uygulamayı izle” seçeneğini kapat.")
             .font(.subheadline).foregroundStyle(.secondary)
         }

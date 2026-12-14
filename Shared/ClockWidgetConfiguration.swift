@@ -6,6 +6,7 @@ struct ClockWidgetConfiguration: WidgetConfigurationIntent {
   #if os(macOS)
   // Keep the existing parameter names and persisted raw values. macOS can drop
   // AppEnum values during configuration resolution, so use labeled string options.
+  @Parameter(title: "Arka plan", optionsProvider: WidgetDialOptions()) var backdrop: String?
   @Parameter(title: "Kadran", default: "solar", optionsProvider: WidgetDialOptions()) var dial: String
   @Parameter(title: "Şehir", default: "local", optionsProvider: WidgetCityOptions()) var city: String
   @Parameter(title: "Gece fosforu", default: "mint", optionsProvider: WidgetLumeOptions()) var lume: String
@@ -14,6 +15,7 @@ struct ClockWidgetConfiguration: WidgetConfigurationIntent {
   @Parameter(title: "İkinci kadran", default: "lagoon", optionsProvider: WidgetDialOptions()) var secondDial: String
   @Parameter(title: "İkinci saat gece fosforu", optionsProvider: WidgetLumeOptions()) var secondLume: String?
   #else
+  @Parameter(title: "Arka plan") var backdrop: DialStyle?
   @Parameter(title: "Kadran", default: .solar) var dial: DialStyle
   @Parameter(title: "Şehir", default: .local) var city: ClockCity
   @Parameter(title: "Gece fosforu", default: .mint) var lume: LumeColor
@@ -28,11 +30,15 @@ struct ClockWidgetConfiguration: WidgetConfigurationIntent {
 
   static var parameterSummary: some ParameterSummary {
     When(\.$followApp, .equalTo, true) {
-      Summary("Saatini tasarla") { \.$followApp }
+      Summary("Saatini tasarla") {
+        \.$followApp
+        \.$backdrop
+      }
     } otherwise: {
       Summary("Saatini tasarla") {
         \.$followApp
         \.$dial
+        \.$backdrop
         \.$city
         \.$night
         \.$lume

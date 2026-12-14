@@ -3,6 +3,9 @@ import Observation
 
 @MainActor @Observable
 final class ClockSettings {
+  var backgroundRGB: UInt32? {
+    didSet { defaults.set(backgroundRGB.map { Int($0) }, forKey: "backgroundRGB") }
+  }
   var customColor: UInt32? { didSet { defaults.set(customColor.map { Int($0) }, forKey: "dialRGB") } }
   var secondCustomColor: UInt32? { didSet { defaults.set(secondCustomColor.map { Int($0) }, forKey: "secondDialRGB") } }
   var primaryForm: DialForm { didSet { save(primaryForm.rawValue, "primaryForm") } }
@@ -55,6 +58,7 @@ final class ClockSettings {
   init(defaults: UserDefaults = .standard) {
     self.defaults = defaults
     let d = defaults
+    backgroundRGB = (d.object(forKey: "backgroundRGB") as? NSNumber)?.uint32Value
     customColor = (d.object(forKey: "dialRGB") as? NSNumber)?.uint32Value
     secondCustomColor = (d.object(forKey: "secondDialRGB") as? NSNumber)?.uint32Value
     primaryForm = DialForm(rawValue: d.string(forKey: "primaryForm") ?? "") ?? .spiral

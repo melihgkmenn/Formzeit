@@ -78,7 +78,7 @@ struct DialGalleryView: View {
     }
     .sheet(item: $preview) { design in
       NavigationStack {
-        DialEditor(settings: settings, slot: slot, night: night, draft: design) {
+        DialEditor(settings: settings, slot: slot, night: night, draft: design, backgroundRGB: settings.backgroundRGB) {
           preview = nil
           showClock()
         }
@@ -135,6 +135,7 @@ private struct DialEditor: View {
   let slot: ClockSlot
   let night: Bool
   @State var draft: DialDesign
+  @State var backgroundRGB: UInt32?
   var applied: () -> Void
   @Environment(\.dismiss) private var dismiss
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -160,6 +161,7 @@ private struct DialEditor: View {
                        tilt: separated ? 58 : draft.tilt, separation: separated ? 1 : 0, customColor: draft.customColor)
         }
         .frame(maxWidth: 300)
+        .background(backgroundRGB.map(Color.init(hex:)) ?? .clear, in: RoundedRectangle(cornerRadius: 30))
         .contentShape(Rectangle())
         .simultaneousGesture(DragGesture(minimumDistance: 10)
           .onChanged { value in
@@ -169,10 +171,8 @@ private struct DialEditor: View {
             draft.tilt = max(-55, min(55, start + value.translation.width * 0.35)).rounded()
           }
           .onEnded { _ in dragStart = nil })
-        if draft.form != .classic {
-          Toggle("Katmanları ayır", systemImage: "square.stack.3d.up.fill", isOn: $separated)
-            .toggleStyle(.button).buttonStyle(.bordered)
-        }
+        Toggle("Katmanları ayır", systemImage: "square.stack.3d.up.fill", isOn: $separated)
+          .toggleStyle(.button).buttonStyle(.bordered)
         HStack {
           Image(systemName: "rotate.3d").accessibilityHidden(true)
           Slider(value: Binding(get: { draft.tilt }, set: { draft.tilt = $0.rounded() }), in: -55...55) { Text("Bakış açısı") }
@@ -189,12 +189,14 @@ private struct DialEditor: View {
             .toggleStyle(.button).buttonStyle(.bordered)
         }
         DialPalette(selection: $draft.style, customColor: $draft.customColor)
+        BackgroundPalette(rgb: $backgroundRGB, automatic: night ? Color(hex: 0x090F0D) : draft.color.mix(with: .white, by: 0.78))
       }
       .padding(.horizontal, 22).padding(.vertical, 12)
       .frame(maxWidth: 520).frame(maxWidth: .infinity)
     }
     .safeAreaInset(edge: .bottom) {
       Button {
+        settings.backgroundRGB = backgroundRGB
         settings.apply(draft, to: slot)
         applied()
       } label: {

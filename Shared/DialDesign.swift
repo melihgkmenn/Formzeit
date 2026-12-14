@@ -19,6 +19,15 @@ struct DialDesign: Codable, Hashable, Identifiable, Sendable {
 }
 
 extension Color {
+  static func contrastingText(on value: UInt32) -> Color {
+    func linear(_ channel: UInt32) -> Double {
+      let x = Double(channel & 255) / 255
+      return x <= 0.04045 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4)
+    }
+    let luminance = 0.2126 * linear(value >> 16) + 0.7152 * linear(value >> 8) + 0.0722 * linear(value)
+    return luminance > 0.179 ? .black : .white
+  }
+
   func rgb(in environment: EnvironmentValues) -> UInt32 {
     let c = resolve(in: environment)
     func byte(_ value: Float) -> UInt32 { UInt32((min(1, max(0, value)) * 255).rounded()) }

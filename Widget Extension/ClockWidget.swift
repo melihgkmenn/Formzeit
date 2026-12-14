@@ -10,7 +10,7 @@ struct ClockWidget: Widget {
         .id(entry.configuration)
         .environment(\.locale, entry.configuration.language.locale)
         .environment(\.layoutDirection, entry.configuration.language.layoutDirection)
-        .containerBackground(entry.configuration.night ? Color(hex: 0x090F0D) : entry.configuration.primary.color.opacity(0.22), for: .widget)
+        .containerBackground(entry.configuration.background, for: .widget)
         .widgetURL(URL(string: "formzeit://clock"))
     }
     .configurationDisplayName("Formzeit • Saat")
@@ -76,6 +76,10 @@ private struct ClockWidgetView: View {
     false
     #endif
   }
+  private var labelColor: Color {
+    guard renderingMode == .fullColor else { return .primary }
+    return settings.backgroundRGB.map(Color.contrastingText(on:)) ?? (settings.night ? .white : .primary)
+  }
   private var settings: ClockWidgetSettings { entry.configuration }
 
   var body: some View {
@@ -120,7 +124,7 @@ private struct ClockWidgetView: View {
       if !compact { Text(city.title).font(.caption).lineLimit(1) }
       Text(city.time(entry.date, locale: locale)).font(.system(compact ? .largeTitle : .title3, design: .rounded, weight: .semibold))
         .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
-    }
+    }.foregroundStyle(labelColor)
   }
 
   @ViewBuilder private func face(_ design: DialDesign, city: ClockCity, lume: LumeColor) -> some View {
@@ -136,7 +140,7 @@ private struct ClockWidgetView: View {
   private func clock(_ design: DialDesign, city: ClockCity, lume: LumeColor) -> some View {
     VStack(spacing: 4) {
       face(design, city: city, lume: lume)
-      Text(city.title).font(compact ? .headline : .caption).lineLimit(1).minimumScaleFactor(0.6)
+      Text(city.title).foregroundStyle(labelColor).font(compact ? .headline : .caption).lineLimit(1).minimumScaleFactor(0.6)
     }
   }
 }

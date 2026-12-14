@@ -1,8 +1,13 @@
-import Foundation
+import SwiftUI
 import WidgetKit
 
 /// A value snapshot of the edited intent, independent of App Intents parameter storage.
 struct ClockWidgetSettings: Codable, Hashable, Sendable {
+  var backgroundRGB: UInt32?
+  var background: Color {
+    backgroundRGB.map(Color.init(hex:)) ?? (night ? Color(hex: 0x090F0D) : primary.color.opacity(0.22))
+  }
+
   var primary: DialDesign
   var secondary: DialDesign
   var dial: DialStyle { primary.style }
@@ -17,7 +22,9 @@ struct ClockWidgetSettings: Codable, Hashable, Sendable {
 
   init(primary: DialDesign, city: ClockCity, night: Bool, lume: LumeColor, language: AppLanguage,
        dual: Bool = false, secondCity: ClockCity = .zurich,
-       secondary: DialDesign = DialDesign(form: .tide, style: .lagoon), secondLume: LumeColor? = nil) {
+       secondary: DialDesign = DialDesign(form: .tide, style: .lagoon), secondLume: LumeColor? = nil,
+       backgroundRGB: UInt32? = nil) {
+    self.backgroundRGB = backgroundRGB
     self.primary = primary
     self.city = city
     self.night = night
@@ -30,8 +37,15 @@ struct ClockWidgetSettings: Codable, Hashable, Sendable {
   }
 
   init(_ configuration: ClockWidgetConfiguration) {
+    #if os(macOS)
+    let backdrop = configuration.backdrop.flatMap(DialStyle.init(rawValue:))
+    #else
+    let backdrop = configuration.backdrop
+    #endif
+    let override = backdrop?.color.rgb(in: EnvironmentValues())
     if configuration.followApp, let current = Self.saved {
       self = current
+      if let override { backgroundRGB = override }
       return
     }
     #if os(macOS)
@@ -51,6 +65,7 @@ struct ClockWidgetSettings: Codable, Hashable, Sendable {
     let secondDial = configuration.secondDial
     secondLume = configuration.secondLume
     #endif
+    backgroundRGB = override
     primary = DialDesign(form: configuration.followApp ? .spiral : .classic, style: dial)
     secondary = DialDesign(form: configuration.followApp ? .tide : .classic, style: secondDial)
     night = configuration.night

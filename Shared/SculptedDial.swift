@@ -19,14 +19,14 @@ struct SculptedDial: View {
     ZStack {
       DialBody(model: model).equatable()
       if form == .classic {
-        AnalogDial(date: date, style: style, city: city, night: night, movement: movement, showSeconds: showSeconds, lume: lume, customColor: customColor)
-          .scaleEffect(0.92)
+        ClassicDialPlate(style: style, city: city, night: night, movement: movement, lume: lume, customColor: customColor)
+          .equatable()
+          .scaleEffect(0.86)
           .scaleEffect(x: cos(tilt * .pi / 180), y: 1)
-      } else {
-        Canvas { context, size in
-          model.prepare(&context, size)
-          model.hands(&context, ClockReading(date: date, city: city, movement: movement), seconds: showSeconds && movement.showsSeconds)
-        }
+      }
+      Canvas { context, size in
+        model.prepare(&context, size)
+        model.hands(&context, ClockReading(date: date, city: city, movement: movement), seconds: showSeconds && movement.showsSeconds)
       }
     }
     .aspectRatio(1, contentMode: .fit)
@@ -128,6 +128,16 @@ struct DialModel: Equatable {
     c.fill(face, with: gradient([shade(0.5), tint, shade(-0.4)], top, bottom))
     c.clip(to: face)
     switch form {
+    case .saddle, .tuck, .suedeFan, .lozenge, .patch, .suedeWave, .suedeBelt, .suedePetal, .suedeLoop, .suedeFold:
+      suedeSurface(c)
+    case .lens, .droplets, .ice, .porthole, .bubble, .vitrail, .hourglass, .marble, .glacier, .optics:
+      glassSurface(c)
+    case .colonnade, .dome, .bridge, .terrace, .skyline, .spiralStair, .portal, .pyramid, .viaduct, .pavilion:
+      architectureSurface(c)
+    case .daisy, .agave, .ginkgo, .sunflower, .tulip, .oliveBranch, .waterlily, .palm, .dandelion, .iris:
+      botanySurface(c)
+    case .chevron, .sunrise, .piano, .jewel, .labrys, .monument, .harlequin, .fountain, .medallion:
+      decoSurface(c)
     case .spiral, .bloom: petals(&c)
     case .orbit:
       for i in 0..<6 {
@@ -228,7 +238,10 @@ struct DialModel: Equatable {
         step.addFilter(.shadow(color: .black.opacity(0.56), radius: 5, x: 2, y: 4))
         step.fill(tile, with: gradient([shade(0.52), tint, shade(-0.4)], polar(-0.62, r), polar(2.52, r)))
       }
-    case .classic: return
+    case .classic:
+      c.fill(face, with: gradient([shade(-0.48), shade(0.76), shade(-0.38), shade(0.53), shade(-0.5)], top, bottom))
+      c.stroke(disc(173), with: .color(shade(-0.58)), lineWidth: 4)
+      return
     case .mountain, .lotus, .dune, .fern, .pinecone, .honeycomb, .shell:
       natureSurface(c)
     case .cushion, .hexagon, .octagon, .cube, .pinwheel, .maze, .origami:
@@ -299,8 +312,9 @@ struct DialModel: Equatable {
       let spindle = CGRect(x: 0, y: -6, width: (rise + 21) * sin(yaw), height: 12)
       context.fill(Path(spindle), with: gradient([gold, .white, gold, .brown], CGPoint(x: 0,y: -6), CGPoint(x: 0,y: 6)))
     }
-    hand(reading.hour.radians, 108, 25, 11, ink)
-    hand(reading.minute.radians, 149, 18, 16, ink)
+    let classic = form == .classic
+    hand(reading.hour.radians, classic ? 92 : 108, classic ? 11 : 25, 11, ink)
+    hand(reading.minute.radians, classic ? 134 : 149, classic ? 8 : 18, 16, ink)
     if seconds { hand(reading.second.radians, 158, 2.7, 19, night ? lume : Color(hex: 0xCB3B21)) }
     let cap = layer(context, z: 21 + rise)
     cap.fill(disc(16), with: .color(.black.opacity(0.55)))

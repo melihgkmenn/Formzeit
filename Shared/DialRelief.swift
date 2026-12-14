@@ -3,6 +3,28 @@ import SwiftUI
 extension DialModel {
   var outline: Path {
     switch form {
+    case .saddle: return box(351, 363, 116)
+    case .tuck, .colonnade, .piano: return box(346, 368, 66)
+    case .patch, .ice, .terrace, .suedeFold: return box(350, 350, 42)
+    case .lozenge, .portal, .jewel: return polygon(8, 190, phase: .pi/8)
+    case .suedeBelt, .hourglass, .monument: return box(336, 374, 108)
+    case .pyramid, .harlequin: return box(344, 344, 20)
+    case .chevron, .pavilion: return polygon(6, 194)
+    case .daisy, .sunflower, .iris, .suedePetal, .medallion, .waterlily, .bubble:
+      let count: Double
+      switch form {
+      case .suedePetal: count = 4
+      case .iris: count = 6
+      case .medallion: count = 16
+      case .daisy: count = 12
+      case .sunflower: count = 24
+      case .waterlily: count = 9
+      default: count = 7
+      }
+      return closed((0..<240).map { n in
+        let a = Double(n) * .pi / 120
+        return polar(a, 179 + 11 * cos(count * a))
+      })
     case .cushion: return box(360, 360, 89)
     case .hexagon: return polygon(6, 194)
     case .octagon: return polygon(8, 187, phase: .pi/8)

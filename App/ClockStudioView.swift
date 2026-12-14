@@ -64,6 +64,7 @@ struct ClockStudioView: View {
                    showSeconds: settings.showSeconds, lume: slot == .primary ? settings.lume.color : settings.secondLume.color,
                    form: design.form, tilt: design.tilt, customColor: design.customColor)
         .frame(maxWidth: 375)
+        .background(settings.backgroundRGB.map(Color.init(hex:)) ?? .clear, in: RoundedRectangle(cornerRadius: 30))
       if settings.dual {
         Text(city.offset(at: date)).font(.caption.monospaced()).foregroundStyle(.secondary)
       }
@@ -138,6 +139,7 @@ struct ClockStudioView: View {
         .background(Color(hex: 0xFFCC3D).gradient, in: RoundedRectangle(cornerRadius: 20))
       }.buttonStyle(.plain)
       DialPalette(selection: selectedStyle, customColor: customColor)
+      BackgroundPalette(rgb: $settings.backgroundRGB, automatic: night ? Color(hex: 0x090F0D) : selectedStyle.wrappedValue.color.mix(with: .white, by: 0.78))
       if night {
         Text("Gece fosforu").font(.headline)
         LumePalette(selection: selectedLume)

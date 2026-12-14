@@ -1,19 +1,15 @@
 import SwiftUI
 
-struct AnalogDial: View {
-  var date: Date
+struct ClassicDialPlate: View, Equatable {
   var style: DialStyle = .solar
   var city: ClockCity = .local
   var night = false
   var movement: ClockMovement = .mechanical
   var showBrand = true
-  var showSeconds = true
   var lume: Color = Color(hex: 0x8DE6CE)
   var customColor: UInt32?
-  @Environment(\.locale) private var locale
 
   var body: some View {
-    let reading = ClockReading(date: date, city: city, movement: movement)
     Canvas { context, size in
       let side = min(size.width, size.height)
       let center = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -50,30 +46,8 @@ struct AnalogDial: View {
         context.draw(Text(movement == .mechanical ? "M E C H A N I C A L" : "F O R M  &  T I M E").font(.system(size: side * 0.017, weight: .medium)).foregroundStyle(ink.opacity(0.55)), at: CGPoint(x: center.x, y: center.y + side * 0.19))
         context.draw(Text(city.title).font(.system(size: side * 0.019, weight: .medium)).tracking(side * 0.003).foregroundStyle(ink.opacity(0.6)), at: CGPoint(x: center.x, y: center.y + side * 0.225))
       }
-      func hand(_ angle: Double, length: Double, width: Double) {
-        var path = Path()
-        path.move(to: point(angle, -radius * 0.11))
-        path.addLine(to: point(angle, radius * length))
-        var shadow = context
-        shadow.addFilter(.shadow(color: .black.opacity(night ? 0 : 0.27), radius: side * 0.009, x: side * 0.004, y: side * 0.007))
-        shadow.stroke(path, with: .color(night ? lume.opacity(0.85) : Color(hex: 0xF7F5EB)), style: StrokeStyle(lineWidth: side * width, lineCap: .round))
-        context.stroke(path, with: .color(night ? lume : .white), style: StrokeStyle(lineWidth: side * width * 0.35, lineCap: .round))
-      }
-      hand(reading.hour.radians, length: 0.49, width: 0.026)
-      hand(reading.minute.radians, length: 0.75, width: 0.019)
-      if showSeconds && movement.showsSeconds {
-        let angle = reading.second.radians
-        var second = Path()
-        second.move(to: point(angle, -radius * 0.19))
-        second.addLine(to: point(angle, radius * 0.85))
-        context.stroke(second, with: .color(night ? lume.opacity(0.6) : Color(hex: 0xB64F32)), style: StrokeStyle(lineWidth: side * 0.004, lineCap: .round))
-      }
-      context.fill(Path(ellipseIn: CGRect(x: center.x - side * 0.016, y: center.y - side * 0.016, width: side * 0.032, height: side * 0.032)), with: .color(night ? lume : Color(hex: 0xE4E5DC)))
-      context.fill(Path(ellipseIn: CGRect(x: center.x - side * 0.006, y: center.y - side * 0.006, width: side * 0.012, height: side * 0.012)), with: .color(ink))
     }
     .aspectRatio(1, contentMode: .fit)
-    .accessibilityElement(children: .ignore)
-    .accessibilityLabel(Text("\(Text(city.title)), \(city.time(date, locale: locale)), \(Text(style.title))"))
-    .accessibilityValue(night ? Text("Gece modu") : Text("Gündüz"))
+    .accessibilityHidden(true)
   }
 }

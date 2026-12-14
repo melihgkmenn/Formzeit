@@ -17,7 +17,7 @@ struct ContentView: View {
     ClockWidgetSettings(primary: settings.design(for: .primary), city: settings.primaryCity,
                         night: night, lume: settings.lume, language: settings.language,
                         dual: settings.dual, secondCity: settings.secondCity,
-                        secondary: settings.design(for: .secondary), secondLume: settings.secondLume)
+                        secondary: settings.design(for: .secondary), secondLume: settings.secondLume, backgroundRGB: settings.backgroundRGB)
   }
 
   var body: some View {
@@ -62,7 +62,7 @@ struct ContentView: View {
             }
             Tab("Widget’lar", systemImage: "square.grid.2x2", value: 2) {
               NavigationStack {
-                WidgetGuideView()
+                WidgetGuideView(settings: snapshot, backgroundRGB: $settings.backgroundRGB)
                   .navigationTitle("Widget’lar")
               }
             }
