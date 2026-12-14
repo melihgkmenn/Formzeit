@@ -62,7 +62,7 @@ struct ContentView: View {
             }
             Tab("Widget’lar", systemImage: "square.grid.2x2", value: 2) {
               NavigationStack {
-                WidgetGuideView(settings: snapshot)
+                WidgetGuideView()
                   .navigationTitle("Widget’lar")
               }
             }

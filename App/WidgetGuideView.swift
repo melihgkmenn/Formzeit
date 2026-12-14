@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct WidgetGuideView: View {
-  let settings: ClockWidgetSettings
   @Environment(\.colorScheme) private var colorScheme
   var body: some View {
     ScrollView {
@@ -9,10 +8,11 @@ struct WidgetGuideView: View {
         VStack(alignment: .leading, spacing: 12) {
           Text("Formzeit • Saat").font(.title2.bold())
           TimelineView(.everyMinute) { context in
+            let settings = ClockWidgetSettings(ClockWidgetConfiguration())
             HStack(spacing: 12) {
-              preview(settings.primary, city: settings.city, lume: settings.lume, date: context.date)
+              preview(settings.primary, night: settings.night, city: settings.city, lume: settings.lume, date: context.date)
               if settings.dual {
-                preview(settings.secondary, city: settings.secondCity, lume: settings.secondLume ?? settings.lume, date: context.date)
+                preview(settings.secondary, night: settings.night, city: settings.secondCity, lume: settings.secondLume ?? settings.lume, date: context.date)
               }
             }
             .frame(maxWidth: .infinity)
@@ -46,8 +46,8 @@ struct WidgetGuideView: View {
     }
     .background(colorScheme == .dark ? Color(hex: 0x0C1210) : Color(hex: 0xF5F3EC))
   }
-  private func preview(_ design: DialDesign, city: ClockCity, lume: LumeColor, date: Date) -> some View {
-    SculptedDial(date: date, style: design.style, city: city, night: settings.night, movement: .digital,
+  private func preview(_ design: DialDesign, night: Bool, city: ClockCity, lume: LumeColor, date: Date) -> some View {
+    SculptedDial(date: date, style: design.style, city: city, night: night, movement: .digital,
                  showSeconds: false, lume: lume.color, form: design.form, tilt: design.tilt, customColor: design.customColor)
       .frame(maxWidth: 230)
   }

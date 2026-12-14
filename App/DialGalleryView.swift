@@ -5,6 +5,11 @@ struct DialGalleryView: View {
   var night: Bool
   @Binding var slot: ClockSlot
   var showClock: () -> Void
+  @State private var collection: DialCollection?
+  private var visibleForms: [DialForm] {
+    DialForm.allCases.filter { collection == nil || $0.collection == collection }
+  }
+
   @State private var preview: DialDesign?
   @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -24,10 +29,26 @@ struct DialGalleryView: View {
             ForEach(ClockSlot.allCases) { Text($0.title).tag($0) }
           }.pickerStyle(.segmented)
         }
-        if !settings.favorites.isEmpty {
+        HStack {
+          Picker("Koleksiyon", selection: $collection) {
+            Text("Tümü").tag(nil as DialCollection?)
+            ForEach(DialCollection.allCases) { group in
+              Text(group.title).tag(Optional(group))
+            }
+          }
+          .pickerStyle(.menu)
+          .labelsHidden()
+          .buttonStyle(.bordered)
+          .controlSize(.large)
+          Spacer()
+          Text("\(visibleForms.count) kadran")
+            .font(.subheadline.monospacedDigit().weight(.medium))
+            .foregroundStyle(.secondary)
+        }
+        if collection == nil && !settings.favorites.isEmpty {
           Text("Favoriler").font(.title3.bold())
           ScrollView(.horizontal) {
-            HStack(spacing: 12) {
+            LazyHStack(spacing: 12) {
               ForEach(settings.favorites, id: \.self) { design in
                 card(design, saved: true).frame(width: typeSize.isAccessibilitySize ? 240 : 138)
               }
@@ -36,7 +57,7 @@ struct DialGalleryView: View {
           Text("Kadranlar").font(.title3.bold())
         }
         LazyVGrid(columns: columns, spacing: 16) {
-          ForEach(DialForm.allCases) { form in
+          ForEach(visibleForms) { form in
             let active = settings.design(for: slot)
             let design = active.form == form ? active : DialDesign(form: form, style: form.signature)
             card(design, saved: false)

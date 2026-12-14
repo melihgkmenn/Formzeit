@@ -1,42 +1,5 @@
 import SwiftUI
 
-enum DialForm: String, CaseIterable, Identifiable, Codable {
-  case spiral, orbit, tide, pleat, bloom, prism, eclipse, ripple, solaris, weave, vortex, classic
-  var id: String { rawValue }
-  var title: LocalizedStringResource {
-    switch self {
-    case .spiral: "Spiral"
-    case .orbit: "Yörünge"
-    case .tide: "Dalga"
-    case .pleat: "Pili"
-    case .bloom: "Çiçek"
-    case .prism: "Prizma"
-    case .eclipse: "Tutulma"
-    case .ripple: "Damla"
-    case .solaris: "Işın"
-    case .weave: "Örgü"
-    case .vortex: "Girdap"
-    case .classic: "Klasik"
-    }
-  }
-  var signature: DialStyle {
-    switch self {
-    case .spiral: .solar
-    case .orbit: .graphite
-    case .tide: .lagoon
-    case .pleat: .lilac
-    case .bloom: .rose
-    case .prism: .cobalt
-    case .eclipse: .burgundy
-    case .ripple: .sky
-    case .solaris: .tangerine
-    case .weave: .forest
-    case .vortex: .plum
-    case .classic: .ivory
-    }
-  }
-}
-
 struct SculptedDial: View {
   let date: Date
   let style: DialStyle
@@ -85,7 +48,7 @@ private struct DialBody: View, Equatable {
 
 // Orthographic projection. Each layer has a physical height above the case.
 // Rotate the viewing axis about Y, then project local XY paths at each Z.
-private struct DialModel: Equatable {
+struct DialModel: Equatable {
   let style: DialStyle
   let form: DialForm
   let night: Bool
@@ -133,20 +96,19 @@ private struct DialModel: Equatable {
   func body(_ context: inout GraphicsContext) {
     let top = CGPoint(x: -115, y: -155)
     let bottom = CGPoint(x: 110, y: 165)
-    let face = disc(radius)
+    let face = outline
     let back = -26 - rise
     var shadow = layer(context, z: back)
     shadow.addFilter(.shadow(color: .black.opacity(0.32), radius: 11, x: 4, y: 10))
     shadow.fill(face, with: .color(shade(-0.62)))
-    // The cylindrical side spans the projected centers of the front and back caps.
-    let dx = -26 * sin(yaw)
-    let side = Path(CGRect(x: min(dx, 0), y: -radius, width: abs(dx), height: 2 * radius))
-    let metal = gradient([shade(-0.45), shade(0.24), shade(-0.25), shade(-0.62)], CGPoint(x: 0, y: -radius), CGPoint(x: 0, y: radius))
-    let base = layer(context, z: back)
-    base.fill(face, with: metal)
-    var caseWall = context
-    caseWall.translateBy(x: -rise * sin(yaw), y: 0)
-    caseWall.fill(side, with: metal)
+    let metal = gradient([shade(-0.45), shade(0.24), shade(-0.25), shade(-0.62)],
+                         CGPoint(x: 0, y: -radius), CGPoint(x: 0, y: radius))
+    // Extrude the actual profile so scallops, teeth and corners continue along the case.
+    let slices = max(1, Int(ceil(abs(sin(yaw)) * 10)))
+    for i in 0..<slices {
+      let z = back + 26 * Double(i) / Double(slices)
+      layer(context, z: z).fill(face, with: metal)
+    }
     if separation > 0 {
       let plate = layer(context, z: -rise)
       plate.fill(face, with: gradient([shade(0.52), shade(-0.52)], top, bottom))
@@ -267,6 +229,16 @@ private struct DialModel: Equatable {
         step.fill(tile, with: gradient([shade(0.52), tint, shade(-0.4)], polar(-0.62, r), polar(2.52, r)))
       }
     case .classic: return
+    case .mountain, .lotus, .dune, .fern, .pinecone, .honeycomb, .shell:
+      natureSurface(c)
+    case .cushion, .hexagon, .octagon, .cube, .pinwheel, .maze, .origami:
+      geometrySurface(c)
+    case .saturn, .constellation, .nova, .crescent, .aurora, .lunar, .comet:
+      skySurface(c)
+    case .gear, .turbine, .compass, .gimbal, .rotor, .vault, .record, .chronograph:
+      mechanicalSurface(c)
+    case .quilt, .pebble, .scallop, .flute, .chain, .mosaic, .ribbon, .steps, .arcade:
+      textureSurface(c)
     }
     c.stroke(face, with: gradient([.white.opacity(0.62), .clear, .black.opacity(0.3)], top, bottom), lineWidth: 4)
     for i in 0..<12 {
