@@ -160,7 +160,7 @@
         "CODE_SIGN_ENTITLEMENTS": "App/New Project.entitlements",
         "CODE_SIGN_IDENTITY": "iPhone Developer",
         "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development",
-        "CURRENT_PROJECT_VERSION": "3",
+        "CURRENT_PROJECT_VERSION": "4",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]": "DeskSessionAttributes.swift",

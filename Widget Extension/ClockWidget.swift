@@ -2,6 +2,7 @@ import SwiftUI
 import WidgetKit
 import AppIntents
 import OSLog
+import ImageIO
 
 struct ClockWidget: Widget {
   var body: some WidgetConfiguration {
@@ -128,10 +129,15 @@ private struct ClockWidgetView: View {
   }
 
   @ViewBuilder private func face(_ design: DialDesign, city: ClockCity, lume: LumeColor) -> some View {
+    let dial = SculptedDial(date: entry.date, style: design.style, city: city, night: settings.night,
+                            movement: .digital, showSeconds: false, lume: lume.color, form: design.form,
+                            tilt: compact ? 0 : design.tilt, customColor: design.customColor)
     if renderingMode == .fullColor {
-      SculptedDial(date: entry.date, style: design.style, city: city, night: settings.night,
-                   movement: .digital, showSeconds: false, lume: lume.color, form: design.form,
-                   tilt: compact ? 0 : design.tilt, customColor: design.customColor)
+      dial
+    } else if family.isSystem {
+      // The Mac desktop (and tinted or clear Home Screens) render widgets in accented mode,
+      // which paints every view white. Images can opt out, so draw the dial into one.
+      FullColorDial(label: Text("\(Text(city.title)) \(city.time(entry.date, locale: locale))")) { dial }
     } else {
       WidgetAnalogDial(date: entry.date, style: design.style, city: city, night: settings.night, lume: lume)
     }
@@ -142,5 +148,57 @@ private struct ClockWidgetView: View {
       face(design, city: city, lume: lume)
       Text(city.title).foregroundStyle(labelColor).font(compact ? .headline : .caption).lineLimit(1).minimumScaleFactor(0.6)
     }
+  }
+}
+
+private extension WidgetFamily {
+  var isSystem: Bool {
+    #if os(watchOS)
+    false
+    #else
+    switch self {
+    case .systemSmall, .systemMedium, .systemLarge, .systemExtraLarge: true
+    #if os(visionOS)
+    case .systemExtraLargePortrait: true
+    #endif
+    default: false
+    }
+    #endif
+  }
+}
+
+/// Renders its content into an image that keeps full color in accented rendering mode.
+private struct FullColorDial<Content: View>: View {
+  let label: Text
+  @ViewBuilder var content: Content
+  @Environment(\.displayScale) private var scale
+  @Environment(\.locale) private var locale
+
+  var body: some View {
+    GeometryReader { proxy in
+      let side = min(proxy.size.width, proxy.size.height)
+      if let image = render(side: side) {
+        Image(image, scale: scale, label: label)
+          .resizable()
+          .widgetAccentedRenderingMode(.fullColor)
+          .frame(width: side, height: side)
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+    }
+    .aspectRatio(1, contentMode: .fit)
+  }
+
+  private func render(side: CGFloat) -> CGImage? {
+    guard side > 0 else { return nil }
+    let renderer = ImageRenderer(content: content.frame(width: side, height: side).environment(\.locale, locale))
+    renderer.scale = scale
+    let image = renderer.cgImage
+    // FZDEBUG
+    let dir = FileManager.default.temporaryDirectory
+    try? "side=\(side) scale=\(scale) nil=\(image == nil) \(image.map { "\($0.width)x\($0.height) alpha=\($0.alphaInfo.rawValue)" } ?? "")\n".write(to: dir.appending(path: "fz-debug.txt"), atomically: true, encoding: .utf8)
+    if let image, let dest = CGImageDestinationCreateWithURL(dir.appending(path: "fz-dial.png") as CFURL, "public.png" as CFString, 1, nil) {
+      CGImageDestinationAddImage(dest, image, nil); CGImageDestinationFinalize(dest)
+    }
+    return image
   }
 }

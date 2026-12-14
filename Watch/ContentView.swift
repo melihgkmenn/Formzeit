@@ -35,8 +35,26 @@ struct ContentView: View {
       .sheet(isPresented: $settingsVisible) {
         NavigationStack {
           Form {
-            Picker("Biçim", selection: $form) { ForEach(DialForm.allCases) { Text($0.title).tag($0) } }
-            Picker("Kadran", selection: $style) { ForEach(DialStyle.allCases) { Text($0.title).tag($0) } }
+            Picker(selection: $form) {
+              ForEach(DialCollection.allCases) { group in
+                Section {
+                  ForEach(DialForm.allCases.filter { $0.collection == group }) { item in
+                    DialChoice(form: item, style: style, night: night, lume: lume.color, title: item.title).tag(item)
+                  }
+                } header: {
+                  Text(group.title)
+                }
+              }
+            } label: {
+              Text("Biçim")
+            }
+            Picker(selection: $style) {
+              ForEach(DialStyle.allCases) { item in
+                DialChoice(form: form, style: item, night: night, lume: lume.color, title: item.title).tag(item)
+              }
+            } label: {
+              Text("Kadran")
+            }
             Toggle("Gece modu", isOn: $night)
             Picker("Gece fosforu", selection: $lume) { ForEach(LumeColor.allCases) { Text($0.title).tag($0) } }
             Picker("Hareket", selection: $movement) { ForEach(ClockMovement.selectable) { Text($0.title).tag($0) } }
@@ -50,5 +68,25 @@ struct ContentView: View {
     .onChange(of: snapshot, initial: true) { _, value in value.publish() }
     .environment(\.locale, language.locale)
     .environment(\.layoutDirection, language.layoutDirection)
+  }
+}
+
+/// A row that shows the dial it selects, so choices are made by look rather than name.
+private struct DialChoice: View {
+  let form: DialForm
+  let style: DialStyle
+  let night: Bool
+  let lume: Color
+  let title: LocalizedStringResource
+  private static let tenTen = Calendar.current.date(bySettingHour: 10, minute: 9, second: 30, of: .now) ?? .now
+
+  var body: some View {
+    HStack(spacing: 10) {
+      SculptedDial(date: Self.tenTen, style: style, city: .local, night: night, movement: .quartz,
+                   showSeconds: false, lume: lume, form: form, tilt: -18)
+        .frame(width: 40, height: 40)
+        .accessibilityHidden(true)
+      Text(title).lineLimit(2)
+    }
   }
 }
