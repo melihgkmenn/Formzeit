@@ -1,3 +1,4 @@
+#if !os(visionOS)
 import WidgetKit
 import AppIntents
 import SwiftUI
@@ -13,3 +14,5 @@ struct ClockControl: ControlWidget {
     .description("Masa saatine tek dokunuşla ulaş.")
   }
 }
+
+#endif

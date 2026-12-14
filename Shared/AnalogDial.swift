@@ -9,6 +9,7 @@ struct AnalogDial: View {
   var showBrand = true
   var showSeconds = true
   var lume: Color = Color(hex: 0x8DE6CE)
+  var customColor: UInt32?
   @Environment(\.locale) private var locale
 
   var body: some View {
@@ -17,8 +18,9 @@ struct AnalogDial: View {
       let side = min(size.width, size.height)
       let center = CGPoint(x: size.width / 2, y: size.height / 2)
       let radius = side / 2
-      let ink = night ? lume : style.ink
-      let face = night ? Color(hex: 0x090F0D) : style.color
+      let design = DialDesign(form: .classic, style: style, customColor: customColor)
+      let ink = night ? lume : design.ink
+      let face = night ? Color(hex: 0x090F0D) : design.color
       let dialRect = CGRect(x: center.x - radius, y: center.y - radius, width: side, height: side)
       context.fill(Path(ellipseIn: dialRect), with: .color(face))
       context.stroke(Path(ellipseIn: dialRect.insetBy(dx: side * 0.006, dy: side * 0.006)), with: .color(ink.opacity(night ? 0.08 : 0.12)), lineWidth: side * 0.002)

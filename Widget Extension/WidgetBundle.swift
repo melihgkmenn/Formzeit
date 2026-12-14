@@ -8,6 +8,8 @@ struct WidgetBundleDefinition: WidgetBundle {
     #if os(iOS)
     LockScreenClockWidget()
     #endif
+    #if !os(visionOS)
     ClockControl()
+    #endif
   }
 }

@@ -4,5 +4,9 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.app.bitrig.new.8a945682-55a5-4dce-bb90-fc7140a8fd5f</string>
+	</array>
 </dict>
 </plist>

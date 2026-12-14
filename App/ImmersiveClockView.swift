@@ -26,7 +26,7 @@ struct ImmersiveClockView: View {
       clocks.overlay { controls }
       #endif
     }
-    .background(night ? Color.black : settings.style.color)
+    .background(night ? Color.black : settings.design(for: .primary).color)
     .contentShape(Rectangle())
     .onTapGesture { controlsVisible.toggle() }
     .accessibilityAction(named: controlsVisible ? Text("Kontrolleri gizle") : Text("Kontrolleri göster")) { controlsVisible.toggle() }
@@ -42,9 +42,9 @@ struct ImmersiveClockView: View {
       TimelineView(.animation(minimumInterval: movement.interval, paused: scenePhase != .active)) { context in
         let layout = geometry.size.width > geometry.size.height ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(spacing: 24))
         layout {
-          AnalogDial(date: context.date, style: settings.style, city: settings.primaryCity, night: night, movement: movement, showSeconds: settings.showSeconds, lume: settings.lume.color)
+          SculptedDial(date: context.date, style: settings.style, city: settings.primaryCity, night: night, movement: movement, showSeconds: settings.showSeconds, lume: settings.lume.color, form: settings.primaryForm, tilt: settings.primaryTilt, customColor: settings.customColor)
           if settings.dual {
-            AnalogDial(date: context.date, style: settings.secondStyle, city: settings.secondCity, night: night, movement: movement, showSeconds: settings.showSeconds, lume: settings.secondLume.color)
+            SculptedDial(date: context.date, style: settings.secondStyle, city: settings.secondCity, night: night, movement: movement, showSeconds: settings.showSeconds, lume: settings.secondLume.color, form: settings.secondaryForm, tilt: settings.secondaryTilt, customColor: settings.secondCustomColor)
           }
         }
         .padding(20)
@@ -80,7 +80,7 @@ struct ImmersiveClockView: View {
     }
     .labelStyle(.iconOnly)
     .buttonStyle(.bordered)
-    .tint(night ? settings.lume.color : settings.style.ink)
+    .tint(night ? settings.lume.color : settings.design(for: .primary).ink)
     .padding(20)
     .opacity(controlsVisible ? 1 : 0)
     .allowsHitTesting(controlsVisible)

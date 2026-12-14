@@ -10,13 +10,16 @@ struct ClockWidget: Widget {
         .id(entry.configuration)
         .environment(\.locale, entry.configuration.language.locale)
         .environment(\.layoutDirection, entry.configuration.language.layoutDirection)
-        .containerBackground(entry.configuration.night ? Color(hex: 0x090F0D) : entry.configuration.dial.color.opacity(0.22), for: .widget)
+        .containerBackground(entry.configuration.night ? Color(hex: 0x090F0D) : entry.configuration.primary.color.opacity(0.22), for: .widget)
         .widgetURL(URL(string: "formzeit://clock"))
     }
     .configurationDisplayName("Formzeit • Saat")
     .description("Kendi rengin, kendi şehrin. Tek veya çift analog saat.")
     #if os(watchOS)
     .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline])
+    #elseif os(visionOS)
+    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge, .systemExtraLargePortrait])
+    .supportedMountingStyles([.elevated, .recessed])
     #elseif os(macOS)
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     #else
@@ -62,42 +65,78 @@ private struct ClockWidgetView: View {
   var entry: ClockWidgetEntry
   @Environment(\.widgetFamily) private var family
   @Environment(\.locale) private var locale
+  @Environment(\.widgetRenderingMode) private var renderingMode
+  #if os(visionOS)
+  @Environment(\.levelOfDetail) private var detail
+  #endif
+  private var compact: Bool {
+    #if os(visionOS)
+    detail == .simplified
+    #else
+    false
+    #endif
+  }
+  private var settings: ClockWidgetSettings { entry.configuration }
+
   var body: some View {
     switch family {
+    #if os(iOS) || os(watchOS)
     case .accessoryInline:
-      Text("\(Text(entry.configuration.city.title)) \(entry.configuration.city.time(entry.date, locale: locale))")
+      Text("\(Text(settings.city.title)) \(settings.city.time(entry.date, locale: locale))")
     case .accessoryCircular:
-      dial(entry.configuration.city, style: entry.configuration.dial)
+      face(settings.primary, city: settings.city, lume: settings.lume)
     case .accessoryRectangular:
       HStack {
-        dial(entry.configuration.city, style: entry.configuration.dial)
-        VStack(alignment: .leading) {
-          Text(entry.configuration.city.title).font(.caption)
-          Text(entry.configuration.city.time(entry.date, locale: locale)).font(.title3.monospacedDigit())
-        }
+        face(settings.primary, city: settings.city, lume: settings.lume)
+        label(settings.city)
       }
+    #endif
     default:
       #if os(watchOS)
-      dial(entry.configuration.city, style: entry.configuration.dial)
+      face(settings.primary, city: settings.city, lume: settings.lume)
       #else
-      if (entry.configuration.dual || family == .systemMedium) && family != .systemSmall {
-        HStack(spacing: 12) {
-          clock(entry.configuration.city, style: entry.configuration.dial, lume: entry.configuration.lume)
-          clock(entry.configuration.secondCity, style: entry.configuration.secondDial, lume: entry.configuration.secondLume ?? entry.configuration.lume)
+      if settings.dual && family != .systemSmall {
+        GeometryReader { proxy in
+          let layout = proxy.size.height > proxy.size.width ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
+          layout {
+            clock(settings.primary, city: settings.city, lume: settings.lume)
+            clock(settings.secondary, city: settings.secondCity, lume: settings.secondLume ?? settings.lume)
+          }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+      } else if family == .systemMedium {
+        HStack {
+          face(settings.primary, city: settings.city, lume: settings.lume)
+          label(settings.city)
         }
       } else {
-        dial(entry.configuration.city, style: entry.configuration.dial)
+        face(settings.primary, city: settings.city, lume: settings.lume)
       }
       #endif
     }
   }
-  private func dial(_ city: ClockCity, style: DialStyle) -> some View {
-    WidgetAnalogDial(date: entry.date, style: style, city: city, night: entry.configuration.night, lume: entry.configuration.lume)
+
+  private func label(_ city: ClockCity) -> some View {
+    VStack(alignment: .leading) {
+      if !compact { Text(city.title).font(.caption).lineLimit(1) }
+      Text(city.time(entry.date, locale: locale)).font(.system(compact ? .largeTitle : .title3, design: .rounded, weight: .semibold))
+        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+    }
   }
-  private func clock(_ city: ClockCity, style: DialStyle, lume: LumeColor) -> some View {
-    VStack(spacing: 5) {
-      WidgetAnalogDial(date: entry.date, style: style, city: city, night: entry.configuration.night, lume: lume)
-      Text(city.title).font(.system(.caption2, design: .monospaced)).foregroundStyle(entry.configuration.night ? lume.color : Color(hex: 0x26362C))
+
+  @ViewBuilder private func face(_ design: DialDesign, city: ClockCity, lume: LumeColor) -> some View {
+    if renderingMode == .fullColor {
+      SculptedDial(date: entry.date, style: design.style, city: city, night: settings.night,
+                   movement: .digital, showSeconds: false, lume: lume.color, form: design.form,
+                   tilt: compact ? 0 : design.tilt, customColor: design.customColor)
+    } else {
+      WidgetAnalogDial(date: entry.date, style: design.style, city: city, night: settings.night, lume: lume)
+    }
+  }
+
+  private func clock(_ design: DialDesign, city: ClockCity, lume: LumeColor) -> some View {
+    VStack(spacing: 4) {
+      face(design, city: city, lume: lume)
+      Text(city.title).font(compact ? .headline : .caption).lineLimit(1).minimumScaleFactor(0.6)
     }
   }
 }

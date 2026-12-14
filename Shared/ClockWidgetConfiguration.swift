@@ -22,20 +22,26 @@ struct ClockWidgetConfiguration: WidgetConfigurationIntent {
   @Parameter(title: "İkinci kadran", default: .lagoon) var secondDial: DialStyle
   @Parameter(title: "İkinci saat gece fosforu") var secondLume: LumeColor?
   #endif
+  @Parameter(title: "Uygulamayı izle", default: true) var followApp: Bool
   @Parameter(title: "Gece görünümü", default: false) var night: Bool
   @Parameter(title: "Çift saat", default: false) var dual: Bool
 
   static var parameterSummary: some ParameterSummary {
-    Summary("Saatini tasarla") {
-      \.$dial
-      \.$city
-      \.$night
-      \.$lume
-      \.$language
-      \.$dual
-      \.$secondCity
-      \.$secondDial
-      \.$secondLume
+    When(\.$followApp, .equalTo, true) {
+      Summary("Saatini tasarla") { \.$followApp }
+    } otherwise: {
+      Summary("Saatini tasarla") {
+        \.$followApp
+        \.$dial
+        \.$city
+        \.$night
+        \.$lume
+        \.$language
+        \.$dual
+        \.$secondCity
+        \.$secondDial
+        \.$secondLume
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
+  @AppStorage("watchForm") private var form: DialForm = .spiral
   @AppStorage("watchDial") private var style: DialStyle = .solar
   @AppStorage("watchNight") private var night = false
   @AppStorage("watchCity") private var city: ClockCity = .local
@@ -13,12 +14,15 @@ struct ContentView: View {
   @Environment(\.scenePhase) private var scenePhase
   @State private var settingsVisible = false
   private var activeMovement: ClockMovement { reduceMotion && movement == .mechanical ? .quartz : movement }
+  private var snapshot: ClockWidgetSettings {
+    ClockWidgetSettings(primary: DialDesign(form: form, style: style), city: city, night: night, lume: lume, language: language)
+  }
   var body: some View {
     TimelineView(.animation(minimumInterval: luminanceReduced ? 60 : activeMovement.interval, paused: scenePhase == .background)) { context in
       Button {
         settingsVisible = true
       } label: {
-        AnalogDial(date: context.date, style: style, city: city, night: night || luminanceReduced, movement: luminanceReduced ? .silent : activeMovement, showBrand: false, showSeconds: showSeconds, lume: lume.color)
+        SculptedDial(date: context.date, style: style, city: city, night: night || luminanceReduced, movement: luminanceReduced ? .silent : activeMovement, showSeconds: showSeconds, lume: lume.color, form: luminanceReduced ? .classic : form)
           .frame(maxWidth: .infinity, maxHeight: .infinity)
           .contentShape(Rectangle())
       }
@@ -31,6 +35,7 @@ struct ContentView: View {
       .sheet(isPresented: $settingsVisible) {
         NavigationStack {
           Form {
+            Picker("Biçim", selection: $form) { ForEach(DialForm.allCases) { Text($0.title).tag($0) } }
             Picker("Kadran", selection: $style) { ForEach(DialStyle.allCases) { Text($0.title).tag($0) } }
             Toggle("Gece modu", isOn: $night)
             Picker("Gece fosforu", selection: $lume) { ForEach(LumeColor.allCases) { Text($0.title).tag($0) } }
@@ -42,6 +47,7 @@ struct ContentView: View {
           .navigationTitle("Görünüm")
         }
       }
+    .onChange(of: snapshot, initial: true) { _, value in value.publish() }
     .environment(\.locale, language.locale)
     .environment(\.layoutDirection, language.layoutDirection)
   }

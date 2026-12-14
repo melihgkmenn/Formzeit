@@ -3,6 +3,7 @@ import WidgetKit
 
 struct ContentView: View {
   @State private var settings = ClockSettings()
+  @State private var slot: ClockSlot = .primary
   @State private var selection = 0
   @State private var showSettings = false
   @State private var fullScreen = false
@@ -12,10 +13,17 @@ struct ContentView: View {
 
   private var night: Bool { settings.isNight(system: colorScheme) }
 
+  private var snapshot: ClockWidgetSettings {
+    ClockWidgetSettings(primary: settings.design(for: .primary), city: settings.primaryCity,
+                        night: night, lume: settings.lume, language: settings.language,
+                        dual: settings.dual, secondCity: settings.secondCity,
+                        secondary: settings.design(for: .secondary), secondLume: settings.secondLume)
+  }
+
   var body: some View {
     GeometryReader { geometry in
       let landscape = geometry.size.width > geometry.size.height * 1.2
-      let autoFullScreen = automaticFullScreen && landscape && !dismissLandscape
+      let autoFullScreen = selection == 0 && automaticFullScreen && landscape && !dismissLandscape
       Group {
         if fullScreen || autoFullScreen {
           ImmersiveClockView(settings: settings, night: night) {
@@ -26,7 +34,7 @@ struct ContentView: View {
           TabView(selection: $selection) {
             Tab("Saat", systemImage: "clock.fill", value: 0) {
               NavigationStack {
-                ClockStudioView(settings: settings, night: night, fullScreen: $fullScreen)
+                ClockStudioView(settings: settings, night: night, fullScreen: $fullScreen, editingClock: $slot) { selection = 1 }
                   .navigationTitle("Formzeit")
                   #if os(iOS)
                   .navigationBarTitleDisplayMode(.inline)
@@ -46,20 +54,20 @@ struct ContentView: View {
                   }
               }
             }
-            Tab("Kadranlar", systemImage: "circle.lefthalf.filled", value: 1) {
+            Tab("3B Galeri", systemImage: "square.stack.3d.up.fill", value: 1) {
               NavigationStack {
-                DialGalleryView(settings: settings, night: night)
-                  .navigationTitle("Kadranlar")
+                DialGalleryView(settings: settings, night: night, slot: $slot) { selection = 0 }
+                  .navigationTitle("3B Galeri")
               }
             }
             Tab("Widget’lar", systemImage: "square.grid.2x2", value: 2) {
               NavigationStack {
-                WidgetGuideView(style: settings.style, secondStyle: settings.secondStyle)
-                  .navigationTitle("Her yerde, seninle.")
+                WidgetGuideView(settings: snapshot)
+                  .navigationTitle("Widget’lar")
               }
             }
           }
-          .tint(night ? settings.lume.color : Color(hex: 0x3E5643))
+          .tint(night ? settings.lume.color : Color(hex: 0x81500C))
         }
       }
       .background(night ? Color(hex: 0x0C1210) : Color(hex: 0xF5F3EC))
@@ -68,6 +76,7 @@ struct ContentView: View {
         NavigationStack { ClockSettingsView(settings: settings) }
           .presentationDetents([.large])
       }
+      .onChange(of: settings.dual) { _, dual in if !dual { slot = .primary } }
       .onChange(of: landscape) { _, _ in dismissLandscape = false }
       .onChange(of: openClockRequested) { _, requested in
         if requested { openRequestedClock() }
@@ -88,6 +97,7 @@ struct ContentView: View {
         WidgetCenter.shared.reloadAllTimelines()
       }
     }
+    .onChange(of: snapshot, initial: true) { _, value in value.publish() }
     .environment(\.locale, settings.language.locale)
     .environment(\.layoutDirection, settings.language.layoutDirection)
   }

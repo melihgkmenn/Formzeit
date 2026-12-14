@@ -3,8 +3,40 @@ import Observation
 
 @MainActor @Observable
 final class ClockSettings {
-  var style: DialStyle { didSet { save(style.rawValue, "dial") } }
-  var secondStyle: DialStyle { didSet { save(secondStyle.rawValue, "secondDial") } }
+  var customColor: UInt32? { didSet { defaults.set(customColor.map { Int($0) }, forKey: "dialRGB") } }
+  var secondCustomColor: UInt32? { didSet { defaults.set(secondCustomColor.map { Int($0) }, forKey: "secondDialRGB") } }
+  var primaryForm: DialForm { didSet { save(primaryForm.rawValue, "primaryForm") } }
+  var secondaryForm: DialForm { didSet { save(secondaryForm.rawValue, "secondaryForm") } }
+  var primaryTilt: Double { didSet { save(primaryTilt, "primaryTilt") } }
+  var secondaryTilt: Double { didSet { save(secondaryTilt, "secondaryTilt") } }
+  var favorites: [DialDesign] {
+    didSet {
+      if let data = try? JSONEncoder().encode(favorites) { save(data, "favoriteDials") }
+    }
+  }
+
+  func design(for slot: ClockSlot) -> DialDesign {
+    slot == .primary
+      ? DialDesign(form: primaryForm, style: style, tilt: primaryTilt, customColor: customColor)
+      : DialDesign(form: secondaryForm, style: secondStyle, tilt: secondaryTilt, customColor: secondCustomColor)
+  }
+
+  func apply(_ design: DialDesign, to slot: ClockSlot) {
+    if slot == .primary {
+      primaryForm = design.form
+      style = design.style
+      primaryTilt = design.tilt
+      customColor = design.customColor
+    } else {
+      secondaryForm = design.form
+      secondStyle = design.style
+      secondaryTilt = design.tilt
+      secondCustomColor = design.customColor
+    }
+  }
+
+  var style: DialStyle { didSet { customColor = nil; save(style.rawValue, "dial") } }
+  var secondStyle: DialStyle { didSet { secondCustomColor = nil; save(secondStyle.rawValue, "secondDial") } }
   var appearance: ClockAppearance { didSet { save(appearance.rawValue, "appearance") } }
   var movement: ClockMovement { didSet { save(movement.rawValue, "movement") } }
   var showSeconds: Bool { didSet { save(showSeconds, "showSeconds") } }
@@ -23,6 +55,13 @@ final class ClockSettings {
   init(defaults: UserDefaults = .standard) {
     self.defaults = defaults
     let d = defaults
+    customColor = (d.object(forKey: "dialRGB") as? NSNumber)?.uint32Value
+    secondCustomColor = (d.object(forKey: "secondDialRGB") as? NSNumber)?.uint32Value
+    primaryForm = DialForm(rawValue: d.string(forKey: "primaryForm") ?? "") ?? .spiral
+    secondaryForm = DialForm(rawValue: d.string(forKey: "secondaryForm") ?? "") ?? .tide
+    primaryTilt = d.double(forKey: "primaryTilt")
+    secondaryTilt = d.double(forKey: "secondaryTilt")
+    favorites = d.data(forKey: "favoriteDials").flatMap { try? JSONDecoder().decode([DialDesign].self, from: $0) } ?? []
     style = DialStyle(rawValue: d.string(forKey: "dial") ?? "") ?? .solar
     secondStyle = DialStyle(rawValue: d.string(forKey: "secondDial") ?? "") ?? .lagoon
     appearance = ClockAppearance(rawValue: d.string(forKey: "appearance") ?? "") ?? .day
